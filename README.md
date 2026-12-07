@@ -58,7 +58,7 @@ npm run build && npm run check:bundle
 COOKIE_SECURE=true npm start   # serves dist/ and the API on PORT, behind your https proxy
 ```
 
-Save this postback URL on the Postback page of your Moonetix dashboard:
+Save this postback URL in the Postback section of your offerwall in the Moonetix dashboard:
 
 ```text
 https://YOUR_DOMAIN/moonetix/postback?tx={transaction_id}&user={user_id}&reward={reward}&status={status}&offer={offer_name}&hash={hash}
@@ -68,7 +68,7 @@ https://YOUR_DOMAIN/moonetix/postback?tx={transaction_id}&user={user_id}&reward=
 | --- | --- | --- | --- |
 | `MOONETIX_APP_ID` | yes | none | App ID, under Offerwalls, your offerwall, Integration. |
 | `MOONETIX_LINK_SALT` | yes | none | Link hash salt, same place. Server only. |
-| `MOONETIX_POSTBACK_KEY` | yes | none | Postback secret key, from the Postback page. Server only. |
+| `MOONETIX_POSTBACK_KEY` | yes | none | Postback secret key, from the Postback section of your offerwall. Server only. |
 | `MOONETIX_CREDIT_TEST_POSTBACKS` | no | `false` | `true` credits dashboard test postbacks (`test_` transaction IDs). |
 | `COOKIE_SECURE` | no | `true` | `false` only for plain http on your machine. `.env.example` sets `false`. |
 | `PORT` | no | `8787` | API port, and the app port for `npm start`. |
@@ -127,7 +127,7 @@ npx github:moonetix/postback-tester --preset moonetix \
 With Moonetix, once the server is reachable over https:
 
 1. Offerwalls, your offerwall, Integration: under Integration status, **Check a link** and **Test a link** for user ID `1` must match the link the app shows.
-2. Click **Send a test postback**, or use the Postback page. The server logs the test and answers 200. Every attempt is listed under Reports, Postbacks.
+2. Click **Send a test postback**, or use the Postback section. The server logs the test and answers 200. Every attempt is listed under Reports, Postbacks.
 3. Open the offerwall from a normal home or mobile connection. VPNs, proxies and data center networks see a block page.
 
 ## Troubleshooting
